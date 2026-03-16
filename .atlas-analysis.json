@@ -1,0 +1,58 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "splat",
+  "projectDescription": "An AI-powered CLI debugging tool that captures compile/runtime errors, analyzes related file context, and delivers instant structured debug responses using Groq LLM inference.",
+  "theme": "palm",
+  "primaryColor": "#f43c04",
+  "lightColor": "#fc9c7a",
+  "darkColor": "#f3f0e9",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "installation", "quickstart"]
+          },
+          {
+            "group": "Usage",
+            "pages": ["usage/basic-usage", "usage/relational-mode", "usage/configuration"]
+          },
+          {
+            "group": "How It Works",
+            "pages": ["how-it-works/pipeline", "how-it-works/error-parsing", "how-it-works/context-gathering", "how-it-works/ai-analysis"]
+          },
+          {
+            "group": "Reference",
+            "pages": ["reference/commands", "reference/flags", "reference/output-format"]
+          },
+          {
+            "group": "Troubleshooting",
+            "pages": ["troubleshooting/known-issues", "troubleshooting/faq"]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "AI-powered debug analysis using Groq LLM (llama3-70b) for instant, accurate responses",
+    "Relational file context gathering (-r flag) using dependency graph traversal to Nth degree",
+    "Git-aware scanning that respects .gitignore to avoid including sensitive files",
+    "Structured JSON debug output with error location, description, and suggested code fix",
+    "Automatic error traceback parsing to identify all files involved in the error stack",
+    "Auto-apply suggested code corrections via file writer agent",
+    "Framework detection for Python, Node.js, Go, Rust, Java, and many more"
+  ],
+  "publicApiSurface": [
+    "splat squash <entrypoint> — Run entrypoint and analyze any errors",
+    "splat squash -r <entrypoint> — Run with relational context (Nth degree file dependencies)",
+    "relational_error_parsing_function(entrypoint, flag) — Core pipeline: runs process, parses errors, gathers context",
+    "parse_error_stack(error_info) — Extracts file paths from Python error tracebacks",
+    "build_adjacency_list(files, project_root) — Builds file import dependency graph",
+    "get_nth_related_files(start_files, graph) — BFS traversal of dependency graph",
+    "run_mock_repopack(paths) — Reads and concatenates file contents for LLM context",
+    "process(traceback, error_info, context) — Sends context to Groq API and returns structured JSON debug response",
+    "splat_find(command) — Runs a command and captures stdout/stderr/returncode as JSON"
+  ]
+}
